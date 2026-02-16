@@ -1,7 +1,7 @@
 'use client'
 
-import { FaReact, FaNodeJs, FaPython, FaGitAlt, FaHtml5, FaCss3Alt, FaJs, FaAws, FaCode, FaTasks } from 'react-icons/fa'
-import { SiDjango, SiPostgresql, SiMongodb, SiMysql, SiGraphql, SiFlask, SiNestjs, SiJira, SiTrello, SiAmazondynamodb } from 'react-icons/si'
+import { FaReact, FaNodeJs, FaPython, FaGitAlt, FaHtml5, FaCss3Alt, FaJs, FaAws, FaCode, FaTasks, FaMagic, FaMobileAlt } from 'react-icons/fa'
+import { SiDjango, SiPostgresql, SiMongodb, SiMysql, SiGraphql, SiFlask, SiNestjs, SiJira, SiTrello, SiAmazondynamodb, SiNextdotjs } from 'react-icons/si'
 
 const skills = [
   {
@@ -11,6 +11,9 @@ const skills = [
       { name: 'CSS', icon: FaCss3Alt, color: 'text-blue-400' },
       { name: 'JavaScript', icon: FaJs, color: 'text-yellow-400' },
       { name: 'ReactJS', icon: FaReact, color: 'text-cyan-400' },
+      { name: 'Next.js', icon: SiNextdotjs, color: 'text-gray-900' },
+      { name: 'Lovable', icon: FaMagic, color: 'text-pink-500', imageSrc: 'https://lovable.dev/img/logo/lovable-logo-icon.svg' },
+      { name: 'Despia', icon: FaMobileAlt, color: 'text-indigo-500' },
     ]
   },
   {
@@ -61,19 +64,23 @@ export default function Skills() {
           {skills.map((category, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-red-500 transition-all duration-300 hover:shadow-xl shadow-md"
+              className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-red-500 transition-all duration-300 hover:shadow-xl shadow-md flex flex-col min-h-[280px]"
             >
               <h3 className="text-xl font-bold text-gray-900 mb-6">
                 {category.category}
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-4 flex-1">
                 {category.items.map((skill, skillIdx) => (
                   <div
                     key={skillIdx}
-                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-all duration-300 group"
+                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-all duration-300 group min-h-[2.5rem]"
                   >
-                    <skill.icon className={`text-2xl ${skill.color} group-hover:scale-110 transition-transform duration-300`} />
-                    <span className="text-gray-700 text-sm font-medium">{skill.name}</span>
+                    {'imageSrc' in skill && skill.imageSrc ? (
+                      <img src={skill.imageSrc} alt={skill.name} className="w-8 h-8 object-contain flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                    ) : (
+                      <skill.icon className={`text-2xl flex-shrink-0 ${skill.color} group-hover:scale-110 transition-transform duration-300`} />
+                    )}
+                    <span className="text-gray-700 text-sm font-medium leading-tight">{skill.name}</span>
                   </div>
                 ))}
               </div>

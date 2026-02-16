@@ -4,7 +4,7 @@ const experiences = [
   {
     role: 'Software Engineer',
     company: 'Independent Contractor',
-    period: 'Sept 2024 - June 2025',
+    period: 'Sept 2024 to December 2025',
     description: 'Worked as a full-stack developer using React.JS and Python Django as its core. Build API and integrate third-party tools and application to a web app. Used JIRA Board as software management tool and GitHub for version control.',
     technologies: ['React.JS', 'Python Django', 'JIRA', 'GitHub']
   },
